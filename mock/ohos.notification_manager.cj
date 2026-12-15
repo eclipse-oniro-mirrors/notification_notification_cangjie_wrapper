@@ -89,42 +89,7 @@ public enum ContentType {
         syscap: "SystemCapability.Notification.Notification"
     ]
     NotificationContentBasicText
-    |
-    @!APILevel[
-        since: "26.1.0",
-        syscap: "SystemCapability.Notification.Notification"
-    ]
-    NotificationContentLongText
-    |
-    @!APILevel[
-        since: "26.1.0",
-        syscap: "SystemCapability.Notification.Notification"
-    ]
-    NotificationContentPicture
-    |
-    @!APILevel[
-        since: "26.1.0",
-        syscap: "SystemCapability.Notification.Notification"
-    ]
-    NotificationContentConversation
-    |
-    @!APILevel[
-        since: "26.1.0",
-        syscap: "SystemCapability.Notification.Notification"
-    ]
-    NotificationContentMultiline
-    |
-    @!APILevel[
-        since: "26.1.0",
-        syscap: "SystemCapability.Notification.Notification"
-    ]
-    NotificationContentSystemLiveView
-    |
-    @!APILevel[
-        since: "26.1.0",
-        syscap: "SystemCapability.Notification.Notification"
-    ]
-    NotificationContentLiveView
+    | ...
 }
 
 @!APILevel[

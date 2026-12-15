@@ -128,7 +128,7 @@ public enum SlotType {
 /**
  * Enumerates the notification content types.
  */
-@Derive[ToString, Equatable, Hashable]
+@Derive[ToString, Equatable]
 @!APILevel[
     since: "26.1.0",
     syscap: "SystemCapability.Notification.Notification"
@@ -142,73 +142,13 @@ public enum ContentType {
         syscap: "SystemCapability.Notification.Notification"
     ]
     NotificationContentBasicText
-    |
-    /**
-     * Long text notification.
-     */
-    @!APILevel[
-        since: "26.1.0",
-        syscap: "SystemCapability.Notification.Notification"
-    ]
-    NotificationContentLongText
-    |
-    /**
-     * Picture-attached notification.
-     */
-    @!APILevel[
-        since: "26.1.0",
-        syscap: "SystemCapability.Notification.Notification"
-    ]
-    NotificationContentPicture
-    |
-    /**
-     * Conversation notification.
-     */
-    @!APILevel[
-        since: "26.1.0",
-        syscap: "SystemCapability.Notification.Notification"
-    ]
-    NotificationContentConversation
-    |
-    /**
-     * Multi-line text notification.
-     */
-    @!APILevel[
-        since: "26.1.0",
-        syscap: "SystemCapability.Notification.Notification"
-    ]
-    NotificationContentMultiline
-    |
-    /**
-     * System live view notification. A third-party application cannot directly create a notification of this type.
-     * After the system proxy creates a system live view, the third-party application publishes a notification with
-     * the same ID to update the specified content.
-     */
-    @!APILevel[
-        since: "26.1.0",
-        syscap: "SystemCapability.Notification.Notification"
-    ]
-    NotificationContentSystemLiveView
-    |
-    /**
-     * Common live view notification. Available only to system applications.
-     */
-    @!APILevel[
-        since: "26.1.0",
-        syscap: "SystemCapability.Notification.Notification"
-    ]
-    NotificationContentLiveView
+    | ...
 
     prop value: Int32 {
         get() {
             match (this) {
                 case NotificationContentBasicText => 0
-                case NotificationContentLongText => 1
-                case NotificationContentPicture => 2
-                case NotificationContentConversation => 3
-                case NotificationContentMultiline => 4
-                case NotificationContentSystemLiveView => 5
-                case NotificationContentLiveView => 6
+                case _ => throw BusinessException(1600001, "Internal error.")
             }
         }
     }

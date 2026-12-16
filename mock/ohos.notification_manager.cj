@@ -78,7 +78,7 @@ public enum SlotType {
     OtherTypes
 }
 
-@Derive[ToString, Equatable, Hashable]
+@Derive[ToString, Equatable]
 @!APILevel[
     since: "26.1.0",
     syscap: "SystemCapability.Notification.Notification"

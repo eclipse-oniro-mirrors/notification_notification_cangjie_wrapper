@@ -27,9 +27,7 @@ foreign {
 
     func FfiOHOSNotificationManagerSetBadgeNumberV2(badgeNumber: Int32): Int32
 
-    func FfiOHOSNotificationManagerRequestEnableNotificationV2(): Int32
-
-    func FfiOHOSNotificationManagerRequestEnableNotificationWithContextV2(id: Int64): Int32
+    func FfiOHOSNotificationManagerRequestEnableNotificationWithCallback(id: Int64, callbackId: Int64): Int32
 }
 
 @C

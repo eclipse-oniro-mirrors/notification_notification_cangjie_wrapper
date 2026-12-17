@@ -144,10 +144,18 @@ public func isNotificationEnabledSync(): Bool {
 ]
 public func requestEnableNotification(context: UIAbilityContext, callback: AsyncCallback<Unit>): Unit {
     spawn {
-        let code = unsafe { FfiOHOSNotificationManagerRequestEnableNotificationWithContextV2(context.getID()) }
-        if (code == SUCCESS_CODE) {
-            callback(None, Some(()))
-        } else {
+        let wrapper = { code: Int32 =>
+            if (code == SUCCESS_CODE) {
+                callback(None, Some(()))
+            } else {
+                callback(Some(BusinessException(code, getErrorInfo(code))), None)
+            }
+        }
+        let lambdaData = Callback1Param<Int32, Unit>.create(wrapper)
+        let code = unsafe { FfiOHOSNotificationManagerRequestEnableNotificationWithCallback(
+            context.getID(), lambdaData.getID()) }
+        if (code != SUCCESS_CODE) {
+            lambdaData.destroySelf()
             callback(Some(BusinessException(code, getErrorInfo(code))), None)
         }
     }

@@ -20,6 +20,7 @@ package ohos.notification_manager
 import ohos.business_exception.{BusinessException, getUniversalErrorMsg}
 import ohos.ffi.*
 import ohos.labels.APILevel
+import std.collection.HashMap
 import std.deriving.Derive
 
 /**
@@ -154,8 +155,19 @@ public enum ContentType {
     }
 }
 
+let NOTIFICATION_ERROR_MAP = HashMap<Int32, String>(
+    [
+        (1600001, "Internal error. Possible cause: 1.IPC communication failed. 2.Memory operation error"),
+        (1600004, "Notification disabled"),
+        (1600013, "Dialog is popping")
+    ]
+)
+
 func getErrorInfo(code: Int32): String {
     if (let Some(v) <- getUniversalErrorMsg(code)) {
+        return v
+    }
+    if (let Some(v) <- NOTIFICATION_ERROR_MAP.get(code)) {
         return v
     }
     return "Unknown error."
